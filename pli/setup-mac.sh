@@ -27,9 +27,9 @@ NONINTERACTIVE="${PLI_NONINTERACTIVE:-0}"
 
 FACTORY="$HOME/플리공장"
 ZIP_NAME="플리공장_셋팅코드.zip"
-ZIP_SHA256="CAA226EE825B042AADE64635A4B15148759AB7A0673FC32296A0F1C7A752C085"
-# 2026-09-23판 ZIP을 가진 구매자가 다시 돌려도 막히지 않게 남겨 둔다.
-ZIP_SHA256_PREV="28446568F60C069A1E9C9BE5394FE3EA43E8F7892E1E8F8FB2A9CCBFAACDBB90"
+ZIP_SHA256="DCC6FEBC819F302791391F8EA46629F7232EEACAB2D1E206FC6CF9C1466591B6"
+# 2026-09-24판 ZIP을 가진 구매자가 다시 돌려도 막히지 않게 남겨 둔다.
+ZIP_SHA256_PREV="CAA226EE825B042AADE64635A4B15148759AB7A0673FC32296A0F1C7A752C085"
 CODE_FILES=".gitignore
 AGENTS.md
 CLAUDE.md
@@ -411,15 +411,21 @@ if [ -n "$ZIPFILE" ]; then
         cp -f "$PACKAGE_TMP/$RELATIVE" "$FACTORY/$RELATIVE" 2>/dev/null || UPDATE_OK=0
       done <<< "$CODE_FILES"
 
-      # 개인 설정과 참가자가 만든 재료·완성·기록은 보존한다.
+      # 개인 설정과 구매자가 만든 재료·완성·기록은 보존한다.
       if [ ! -f "$FACTORY/설정.json" ]; then
         cp "$PACKAGE_TMP/설정.json" "$FACTORY/설정.json" 2>/dev/null || UPDATE_OK=0
       fi
-      for SAMPLE in "$PACKAGE_TMP/재료"/*; do
-        [ -f "$SAMPLE" ] || continue
-        TARGET="$FACTORY/재료/$(basename "$SAMPLE")"
-        [ -e "$TARGET" ] || cp "$SAMPLE" "$TARGET" 2>/dev/null || UPDATE_OK=0
-      done
+      # 샘플 4종은 처음 설치할 때만 넣는다. 이미 작업 중인 폴더(재료에 파일이 있거나 샘플보관 폴더가 있음)에는
+      # 다시 넣지 않는다 — 재설치 뒤 샘플이 내 곡과 함께 영상에 들어가는 사고를 막기 위해서다.
+      if [ ! -d "$FACTORY/샘플보관" ] && [ -z "$(ls -A "$FACTORY/재료" 2>/dev/null)" ]; then
+        for SAMPLE in "$PACKAGE_TMP/재료"/*; do
+          [ -f "$SAMPLE" ] || continue
+          TARGET="$FACTORY/재료/$(basename "$SAMPLE")"
+          [ -e "$TARGET" ] || cp "$SAMPLE" "$TARGET" 2>/dev/null || UPDATE_OK=0
+        done
+      else
+        say '  재료 폴더에 이미 작업 중인 파일이 있어 연습용 샘플은 다시 넣지 않았습니다 (필요하면 AI에게 "샘플 다시 넣어줘").'
+      fi
     fi
 
     case "$PACKAGE_TMP" in
@@ -447,8 +453,8 @@ elif [ -f "$FACTORY/공장.py" ]; then
 else
   warn "셋팅코드 - $ZIP_NAME 을 찾지 못했습니다"
   printf '     1장 첫 샘플 영상을 만들려면 이 파일이 있어야 합니다.\n'
-  printf '     다운로드 폴더나 바탕화면에 %s 이름 그대로 있는지 확인하고 이 설치 한 줄을 다시 실행하세요.\n' "$ZIP_NAME"
-  printf '     이름 뒤에 (1) 이 붙었다면 원래 이름으로 바꿔 주세요.\n'
+  printf '     다운로드 폴더나 바탕화면에 %s 이 있는지 확인하고, 터미널을 닫고 다시 연 뒤 교재의 설치 상자를 한 번 더 붙여넣어 실행하세요.\n' "$ZIP_NAME"
+  printf '     이름 뒤에 (1)이 붙어 있어도 됩니다. 전체패키지 ZIP을 풀었는지, 그 안의 03_실습파일 폴더에 ZIP이 있는지 확인하세요.\n'
   printf '     Safari가 자동으로 압축을 풀었다면 원본 zip을 다시 다운로드해 주세요.\n'
   record "셋팅코드" "확인 필요"
 fi
@@ -472,17 +478,27 @@ else
   SUNO="$FACTORY/기록/수노브라우저"
   mkdir -p "$SUNO"
   say '  Playwright 내려받는 중... (처음 한 번만, 몇 분 걸립니다)'
-  npx -y "@playwright/mcp@latest" --browser chrome --user-data-dir "$SUNO" --help >/dev/null 2>&1
-  ok 'Playwright 준비 완료'
-  record "수노 브라우저" "준비됨"
+  if npx -y "@playwright/mcp@latest" --browser chrome --user-data-dir "$SUNO" --help >/dev/null 2>&1; then
+    ok 'Playwright 준비 완료'
+    PW_STATE="준비됨"
+  else
+    warn 'Playwright 내려받기가 끝나지 않았습니다. 나중에 AI가 다시 시도합니다'
+    PW_STATE="확인 필요"
+  fi
+  MCP_OK=1
   ( cd "$FACTORY" 2>/dev/null || exit 0
     if [ "$AI" = "codex" ] && has codex; then
       codex mcp list 2>/dev/null | grep -q playwright || \
-        codex mcp add playwright -- npx -y "@playwright/mcp@latest" --browser chrome --user-data-dir "./기록/수노브라우저" >/dev/null 2>&1
+        codex mcp add playwright -- npx -y "@playwright/mcp@latest" --browser chrome --user-data-dir "./기록/수노브라우저" >/dev/null 2>&1 || exit 1
     elif [ "$AI" = "claude" ] && has claude; then
       claude mcp list 2>/dev/null | grep -q playwright || \
-        claude mcp add --scope local playwright -- npx -y "@playwright/mcp@latest" --browser chrome --user-data-dir "./기록/수노브라우저" >/dev/null 2>&1
-    fi )
+        claude mcp add --scope local playwright -- npx -y "@playwright/mcp@latest" --browser chrome --user-data-dir "./기록/수노브라우저" >/dev/null 2>&1 || exit 1
+    fi ) || MCP_OK=0
+  if [ "$MCP_OK" -eq 0 ]; then
+    warn '수노 브라우저 연결은 나중에 AI가 처리합니다 (mcp 등록 실패)'
+    [ "$PW_STATE" = "준비됨" ] && PW_STATE="확인 필요"
+  fi
+  record "수노 브라우저" "$PW_STATE"
 fi
 
 # ── 결과 표 ────────────────────────────────────────────
@@ -518,6 +534,8 @@ elif [ "$AI" = "codex" ] && has codex; then
 elif [ "$AI" = "claude" ] && has claude; then
   say '마지막 순서: 클로드 로그인'
   say '브라우저가 열리면 평소 쓰는 계정으로 로그인하세요.'
+  say "폴더 질문(Do you trust the files in this folder?)이 뜨면 경로가 $FACTORY 인지 보고 Yes 를 고르세요."
+  cd "$FACTORY" 2>/dev/null || true
   claude
 else
   warn "$AI_NAME 이 인식되지 않아 로그인 단계를 건너뜁니다."

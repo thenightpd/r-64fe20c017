@@ -26,8 +26,9 @@ $AI실행모드 = $env:PLI_NONINTERACTIVE -eq '1'
 
 $공장 = 'C:\플리공장'
 $패키지이름 = '플리공장_셋팅코드.zip'
-# 첫 값이 현재 배포본. 뒤 값은 2026-09-23판 — 그 ZIP을 가진 구매자가 다시 돌려도 막히지 않게 남겨 둔다.
+# 첫 값이 현재 배포본(2026-10-03판). 뒤 값은 2026-09-24판·2026-09-23판 — 그 ZIP을 가진 구매자가 다시 돌려도 막히지 않게 남겨 둔다.
 $패키지SHA256목록 = @(
+  'DCC6FEBC819F302791391F8EA46629F7232EEACAB2D1E206FC6CF9C1466591B6',
   'CAA226EE825B042AADE64635A4B15148759AB7A0673FC32296A0F1C7A752C085',
   '28446568F60C069A1E9C9BE5394FE3EA43E8F7892E1E8F8FB2A9CCBFAACDBB90'
 )
@@ -419,7 +420,7 @@ if ($zip) {
       New-Item -ItemType Directory -Path $임시폴더 -Force | Out-Null
       Expand-Archive -LiteralPath $zip.FullName -DestinationPath $임시폴더 -Force -ErrorAction Stop
 
-      # 프로그램·안내 문서는 갱신하되 참가자의 설정과 작업물은 덮어쓰지 않는다.
+      # 프로그램·안내 문서는 갱신하되 구매자의 설정과 작업물은 덮어쓰지 않는다.
       foreach ($이름 in $코드파일) {
         $상대경로 = $이름.Replace('/', [IO.Path]::DirectorySeparatorChar)
         Copy-Item -LiteralPath (Join-Path $임시폴더 $상대경로) -Destination (Join-Path $공장 $상대경로) -Force -ErrorAction Stop
@@ -427,11 +428,20 @@ if ($zip) {
       if (-not (Test-Path -LiteralPath (Join-Path $공장 '설정.json'))) {
         Copy-Item -LiteralPath (Join-Path $임시폴더 '설정.json') -Destination (Join-Path $공장 '설정.json') -ErrorAction Stop
       }
-      foreach ($샘플 in Get-ChildItem -LiteralPath (Join-Path $임시폴더 '재료') -File -ErrorAction Stop) {
-        $대상 = Join-Path (Join-Path $공장 '재료') $샘플.Name
-        if (-not (Test-Path -LiteralPath $대상)) {
-          Copy-Item -LiteralPath $샘플.FullName -Destination $대상 -ErrorAction Stop
+      # 샘플 4종은 처음 설치할 때만 넣는다. 이미 작업 중인 폴더(재료에 파일이 있거나 샘플보관 폴더가 있음)에는
+      # 다시 넣지 않는다 — 재설치 뒤 샘플이 내 곡과 함께 영상에 들어가는 사고를 막기 위해서다.
+      $재료폴더 = Join-Path $공장 '재료'
+      $재료파일수 = @(Get-ChildItem -LiteralPath $재료폴더 -File -ErrorAction SilentlyContinue).Count
+      $첫설치 = ($재료파일수 -eq 0) -and (-not (Test-Path -LiteralPath (Join-Path $공장 '샘플보관')))
+      if ($첫설치) {
+        foreach ($샘플 in Get-ChildItem -LiteralPath (Join-Path $임시폴더 '재료') -File -ErrorAction Stop) {
+          $대상 = Join-Path $재료폴더 $샘플.Name
+          if (-not (Test-Path -LiteralPath $대상)) {
+            Copy-Item -LiteralPath $샘플.FullName -Destination $대상 -ErrorAction Stop
+          }
         }
+      } else {
+        Say '  재료 폴더에 이미 작업 중인 파일이 있어 연습용 샘플은 다시 넣지 않았습니다 (필요하면 AI에게 "샘플 다시 넣어줘").'
       }
       Ok ('셋팅코드 설치·업데이트 완료 (' + $zip.Name + ')')
       $결과['셋팅코드'] = '방금 업데이트'
@@ -457,7 +467,7 @@ if ($zip) {
 } else {
   Warn ('셋팅코드 - ' + $패키지이름 + ' 을 찾지 못했습니다')
   Say '     1장 첫 샘플 영상을 만들려면 이 파일이 있어야 합니다.'
-  Say ('     다운로드 폴더나 바탕화면에 ' + $패키지이름 + ' 이름 그대로 있는지 확인하고 이 설치 한 줄을 다시 실행하세요.')
+  Say ('     다운로드 폴더나 바탕화면에 ' + $패키지이름 + ' 이 있는지 확인하세요. 이름 뒤에 (1)이 붙어 있어도 됩니다. PowerShell을 닫고 다시 연 뒤 교재의 설치 상자를 한 번 더 붙여넣어 실행하세요.')
   Say '     전체패키지 ZIP을 받았다면 먼저 압축을 풀어 두세요. 안의 03_실습파일 폴더까지 찾아봅니다.'
   $결과['셋팅코드'] = '확인 필요'
 }
@@ -483,8 +493,13 @@ if (-not (Has 'npx')) {
   if (-not (Test-Path $수노)) { New-Item -ItemType Directory -Path $수노 -Force | Out-Null }
   Say '  Playwright 내려받는 중... (처음 한 번만, 몇 분 걸립니다)'
   npx.cmd -y "@playwright/mcp@latest" --browser chrome --user-data-dir $수노 --help 2>&1 | Out-Null
-  Ok 'Playwright 준비 완료'
-  $결과['수노 브라우저'] = '준비됨'
+  if ($LASTEXITCODE -eq 0) {
+    Ok 'Playwright 준비 완료'
+    $결과['수노 브라우저'] = '준비됨'
+  } else {
+    Warn ('Playwright 내려받기가 끝나지 않았습니다 (종료코드 ' + $LASTEXITCODE + '). 나중에 AI가 다시 시도합니다')
+    $결과['수노 브라우저'] = '확인 필요'
+  }
 
   # MCP 등록은 공장 폴더 안에서 (실패해도 AI가 나중에 다시 한다)
   Push-Location $공장
@@ -493,16 +508,21 @@ if (-not (Has 'npx')) {
       $이미 = (codex mcp list 2>&1 | Out-String)
       if ($이미 -notmatch 'playwright') {
         codex mcp add playwright -- npx -y "@playwright/mcp@latest" --browser chrome --user-data-dir ".\기록\수노브라우저" 2>&1 | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw ('codex mcp add 종료코드 ' + $LASTEXITCODE) }
       }
       Ok 'Codex 에 수노 브라우저 연결'
     } elseif ($AI -eq 'claude' -and (Has 'claude')) {
       $이미 = (claude mcp list 2>&1 | Out-String)
       if ($이미 -notmatch 'playwright') {
         claude mcp add --scope local playwright -- npx -y "@playwright/mcp@latest" --browser chrome --user-data-dir ".\기록\수노브라우저" 2>&1 | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw ('claude mcp add 종료코드 ' + $LASTEXITCODE) }
       }
       Ok '클로드에 수노 브라우저 연결'
     }
-  } catch { Warn '수노 브라우저 연결은 나중에 AI가 처리합니다' }
+  } catch {
+    Warn ('수노 브라우저 연결은 나중에 AI가 처리합니다 (' + $_.Exception.Message + ')')
+    if ($결과['수노 브라우저'] -eq '준비됨') { $결과['수노 브라우저'] = '확인 필요' }
+  }
   Pop-Location
 }
 

@@ -2,7 +2,7 @@
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $url = 'https://thenightpd.github.io/r-64fe20c017/pli/setup.ps1'
-$expected = '7CAED8D6F7DEEEA6D5EE976C8762E29E632A3097E27E3818781603961385C4E7'
+$expected = 'A5E9B0A83A4854017A65F9DD0ACF88814C1611CF5FC3DDD64BF27D0AD6051335'
 
 $client = New-Object Net.WebClient
 try {
