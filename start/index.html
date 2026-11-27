@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그밤PD AI 왕초보 키트</title>
+<meta name="description" content="15년차 직장인 그밤PD가 밤마다 쓰는 AI를 한 주소에 모은 무료 키트. 처음 시작하기, 생활 프롬프트 7개, 업무 프롬프트 8개, 꿀팁 6개, 클로드, 수노로 노래·플리 채널, 카메라 연출, 자주 막히는 곳.">
+<meta name="author" content="그밤PD">
+<link rel="canonical" href="https://thenightpd.github.io/r-64fe20c017/start/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="그밤PD">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="그밤PD AI 왕초보 키트 — 처음부터 한 주소로">
+<meta property="og:description" content="15년차 직장인이 밤마다 쓰는 AI. 복사해서 쓰는 생활·업무 프롬프트, 꿀팁, 클로드, 수노 노래까지 무료로 한 주소에.">
+<meta property="og:url" content="https://thenightpd.github.io/r-64fe20c017/start/">
+<meta property="og:image" content="https://thenightpd.github.io/r-64fe20c017/start/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="그밤PD AI 왕초보 키트 표지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thenightpd.github.io/r-64fe20c017/start/assets/og.png">
+<style>
+:root{
+  --bg:#FEFAF2; --bg-out:#F2ECE0; --paper:#FFFFFF;
+  --ink:#141414; --sub:#5E5A52; --mute:#8A847A;
+  --accent:#FF6A00; --accent-soft:#FFE7D4; --hl:#F5C242; --navy:#16213E;
+  --note-y:#FFF3BF; --line:#E7E2D8; --warn:#E0452B;
+  --r-s:10px; --r-m:16px; --r-l:24px; --r-pill:999px;
+  --bd:2px solid var(--ink); --sh:0 4px 0 var(--ink); --sh-s:0 3px 0 var(--ink);
+  --col:720px; --pad:16px; --sec:64px;
+}
+@media (min-width:760px){:root{--pad:40px;--sec:88px}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg-out);color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:var(--col);margin:0 auto;background:var(--bg);min-height:100vh;overflow:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+[id]{scroll-margin-top:64px}
+.hl{background:linear-gradient(transparent 55%,var(--hl) 55%,var(--hl) 92%,transparent 92%);padding:0 2px}
+b.k{font-weight:800;background:var(--accent-soft);border-radius:3px;padding:0 3px}
+
+/* 목차 바 */
+.toc{position:sticky;top:0;z-index:25;background:rgba(254,250,242,.97);border-bottom:2px solid var(--ink);backdrop-filter:saturate(1.2) blur(4px)}
+.toc-in{display:flex;gap:6px;overflow-x:auto;padding:9px var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.toc-in::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;text-decoration:none;font-size:13.5px;font-weight:800;line-height:1;border:1.5px solid var(--ink);border-radius:var(--r-pill);padding:7px 11px;background:var(--paper);white-space:nowrap}
+.toc a i{font-style:normal;color:var(--accent);margin-right:4px}
+.toc a.on{background:var(--ink);color:#fff}
+.toc a.on i{color:var(--hl)}
+
+/* 섹션 공통 */
+.sec{padding:var(--sec) var(--pad) 0}
+.sec-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--accent)}
+.eyebrow::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--ink);box-shadow:inset -5px -3px 0 0 var(--hl);flex:0 0 auto}
+.h2{font-size:26px;font-weight:900;line-height:1.34;letter-spacing:-.03em}
+@media (min-width:760px){.h2{font-size:32px}}
+.lead{margin-top:10px;font-size:15px;color:var(--sub)}
+.linkbtn{flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:800;color:var(--sub);background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r-pill);padding:4px 11px;cursor:pointer;white-space:nowrap}
+.linkbtn:active{background:var(--hl)}
+
+/* 장 안의 항목 */
+.item{margin-top:30px}
+.item-h{display:flex;align-items:flex-start;gap:10px}
+.item-h i{font-style:normal;flex:0 0 auto;min-width:40px;height:28px;border-radius:8px;background:var(--navy);color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;padding:0 6px;margin-top:1px}
+.item-h h3{font-size:19px;font-weight:900;line-height:1.4;letter-spacing:-.02em}
+.item>p,.item .txt{margin-top:8px;font-size:15px;line-height:1.65}
+.steps{list-style:none;margin-top:12px;counter-reset:st;display:grid;gap:8px}
+.steps li{position:relative;counter-increment:st;background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r-s);padding:10px 12px 10px 44px;font-size:15px;line-height:1.6}
+.steps li::before{content:counter(st);position:absolute;left:10px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--hl);border:1.5px solid var(--ink);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+.steps li b{font-weight:900}
+.ok{margin-top:10px;font-size:14px;line-height:1.55;background:#E6F4EA;border-left:4px solid #2E8B57;border-radius:0 var(--r-s) var(--r-s) 0;padding:9px 12px}
+.ok::before{content:"이러면 성공 ";font-weight:900;color:#1F6B41}
+.note{margin-top:10px;font-size:14px;line-height:1.55;background:var(--note-y);border-radius:var(--r-s);padding:9px 12px}
+.note b{font-weight:900}
+.warn{margin-top:10px;font-size:14px;line-height:1.55;background:#FDE8E4;border-left:4px solid var(--warn);border-radius:0 var(--r-s) var(--r-s) 0;padding:9px 12px}
+.warn b{color:#B3261E;font-weight:900}
+.more-link{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;text-decoration:none;font-size:14px;font-weight:800;background:var(--accent-soft);border:1.5px solid var(--ink);border-radius:var(--r-s);padding:10px 12px}
+.more-link em{font-style:normal;color:var(--accent);font-size:17px}
+
+/* 표 */
+.tbl{margin-top:12px;width:100%;border-collapse:separate;border-spacing:0;background:var(--paper);border:var(--bd);border-radius:var(--r-m);overflow:hidden;font-size:14.5px}
+.tbl th{background:var(--navy);color:#fff;font-weight:800;text-align:left;padding:9px 12px;font-size:13.5px}
+.tbl td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;line-height:1.55}
+.tbl td:first-child{font-weight:800;width:36%}
+.tbl.k3 td:first-child{width:auto;white-space:nowrap}
+.tbl.k3 td:last-child{font-size:13.5px}
+.tbl span[lang=en]{display:block;margin-top:6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#FBF8F1;border:1.5px dashed #CFC6B4;border-radius:6px;padding:5px 8px}
+.tbl small{display:block;color:var(--mute);font-size:12.5px;font-weight:600}
+.rc{display:inline-block;margin-top:6px;font:inherit;font-size:12px;font-weight:900;background:var(--hl);border:1.5px solid var(--ink);border-radius:7px;padding:2px 9px;cursor:pointer}
+.rc:active{transform:translateY(1px)}
+
+/* 공식 칸 */
+.formula{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.formula div{background:var(--paper);border:var(--bd);border-radius:var(--r-s);box-shadow:var(--sh-s);padding:9px 4px;text-align:center}
+.formula small{display:block;font-size:11.5px;font-weight:900;color:var(--accent)}
+.formula b{display:block;font-size:14.5px;font-weight:900;line-height:1.3}
+.compare{margin-top:12px;display:grid;gap:10px}
+@media (min-width:760px){.compare{grid-template-columns:1fr 1.6fr}}
+.compare div{border:1.5px solid var(--ink);border-radius:var(--r-s);padding:10px 12px;font-size:14.5px;line-height:1.6;background:var(--paper)}
+.compare div.bad{background:#F4F1EA;color:var(--sub)}
+.compare small{display:block;font-size:12px;font-weight:900;color:var(--accent);margin-bottom:3px}
+.compare div.bad small{color:var(--mute)}
+
+/* 두 칸 비교 */
+.two{margin-top:12px;display:grid;gap:10px}
+@media (min-width:600px){.two{grid-template-columns:1fr 1fr}}
+.two div{background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r-s);padding:11px 12px}
+.two b{display:block;font-size:15px;font-weight:900;margin-bottom:4px}
+.two ul{list-style:none}
+.two li{font-size:14.5px;line-height:1.55;padding:2px 0 2px 14px;position:relative}
+.two li::before{content:"·";position:absolute;left:3px;font-weight:900}
+
+/* 금지 목록 */
+.nolist{margin-top:12px;background:var(--paper);border:var(--bd);border-radius:var(--r-m);overflow:hidden}
+.nolist div{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 12px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5}
+.nolist div:first-child{border-top:0}
+.nolist b{font-weight:900;color:#B3261E}
+
+/* 히어로 */
+.hero{padding:40px var(--pad) 0;text-align:center;background:radial-gradient(120% 60% at 50% 0%,#FFF1DE 0%,var(--bg) 70%)}
+.badge{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:13px;border:var(--bd);border-radius:var(--r-pill);padding:4px 14px;box-shadow:var(--sh-s);margin-bottom:18px}
+.h1{font-size:38px;font-weight:900;line-height:1.22;letter-spacing:-.04em}
+@media (min-width:760px){.h1{font-size:48px}}
+.hero .tag{margin-top:12px;font-size:17px;font-weight:800;color:var(--ink)}
+.hero .lead{font-size:15.5px;margin:12px auto 0;max-width:30em}
+.meta{margin-top:20px;display:grid;gap:8px;text-align:left}
+.meta div{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:center;background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r-s);padding:9px 12px;font-size:14.5px;line-height:1.45}
+.meta b{font-weight:900;color:var(--accent)}
+.save{margin-top:16px;background:var(--paper);border:var(--bd);border-radius:var(--r-m);box-shadow:var(--sh);padding:16px 14px;text-align:center}
+.save b{display:block;font-size:21px;font-weight:900;letter-spacing:-.02em}
+.save span{display:block;margin-top:2px;font-size:14.5px;color:var(--sub)}
+.save small{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}
+.btn{display:block;text-align:center;text-decoration:none;background:var(--accent);color:#fff;font-weight:900;font-size:17px;line-height:1.35;border:var(--bd);border-radius:var(--r-m);padding:15px 16px;box-shadow:var(--sh);margin-top:18px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn small{display:block;font-size:13px;font-weight:700;opacity:.92}
+.btn.kakao{background:#FEE500;color:#191600}
+.btn.navy{background:var(--navy);color:#fff}
+
+/* 보는 순서 */
+.route{margin-top:18px;display:grid;gap:10px}
+.route a{display:grid;grid-template-columns:34px 1fr 18px;gap:10px;align-items:center;text-decoration:none;background:var(--paper);border:var(--bd);border-radius:var(--r-m);box-shadow:var(--sh-s);padding:12px 12px}
+.route a:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.route i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--hl);border:var(--bd);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px}
+.route b{display:block;font-size:16px;line-height:1.4}
+.route span{display:block;font-size:13.5px;color:var(--sub);line-height:1.45;margin-top:2px}
+.route em{font-style:normal;font-weight:900;font-size:18px;color:var(--accent)}
+
+/* 프롬프트 */
+.prompts{margin-top:18px;display:grid;gap:16px}
+.item .pr{margin-top:12px}
+.pr{background:var(--paper);border:var(--bd);border-radius:var(--r-m);box-shadow:var(--sh-s);padding:14px}
+.pr-head{display:flex;align-items:center;gap:10px}
+.pr-head i{font-style:normal;flex:0 0 auto;min-width:28px;height:28px;border-radius:8px;background:var(--accent);color:#fff;border:var(--bd);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.pr h3{font-size:17px;font-weight:900;line-height:1.38}
+.pr-label{font-size:12.5px;font-weight:900;color:var(--accent)}
+.pr pre{margin-top:10px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-family:inherit;font-size:14.5px;line-height:1.65;background:#FBF8F1;border:1.5px dashed #CFC6B4;border-radius:var(--r-s);padding:12px}
+.pr pre[lang=en]{font-size:13.5px}
+.pr pre u{text-decoration:none;background:var(--accent-soft);border-radius:3px;padding:0 2px;font-weight:700}
+.pr-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-top:10px}
+.pr-foot p{font-size:13px;color:var(--sub);line-height:1.5}
+.pr-foot p b{color:#B54700}
+.copy{flex:0 0 auto;margin-left:auto;font:inherit;font-size:14px;font-weight:900;background:var(--hl);color:var(--ink);border:var(--bd);border-radius:var(--r-s);box-shadow:var(--sh-s);padding:6px 12px;cursor:pointer}
+.copy:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+
+/* 큰 안내 상자(5·6·7부) */
+.panel{margin-top:16px;background:var(--navy);color:#fff;border:var(--bd);border-radius:var(--r-l);box-shadow:var(--sh);padding:20px 16px}
+.panel small{display:block;font-size:12.5px;font-weight:800;color:var(--hl)}
+.panel h3{margin-top:4px;font-size:19px;font-weight:900;line-height:1.4}
+.panel ul{list-style:none;margin-top:10px}
+.panel li{position:relative;padding:3px 0 3px 16px;font-size:14.5px;line-height:1.55}
+.panel li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:2px;background:var(--hl)}
+.panel .btn{margin-top:14px}
+.panel .sub-link{display:block;margin-top:12px;text-align:center;font-size:14px;font-weight:700;color:#fff;opacity:.92}
+
+/* 맵 칸(5부) */
+.map{margin-top:14px;display:grid;gap:10px}
+.map div{background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r-s);padding:11px 12px}
+.map>div>b{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:900}
+.map>div>b span{flex:0 0 auto;width:24px;height:24px;border-radius:6px;background:var(--accent);color:#fff;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.map p{margin-top:5px;font-size:14.5px;line-height:1.6}
+.map p b{font-weight:800}
+.map p a{font-weight:800}
+
+/* 자료 카드 */
+.cards{margin-top:22px;display:grid;gap:18px}
+.card{background:var(--paper);border:var(--bd);border-radius:var(--r-m);box-shadow:var(--sh);overflow:hidden}
+.card-head{padding:16px 16px 0}
+.card-meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.num{font-size:12px;font-weight:900;color:#fff;background:var(--navy);border-radius:6px;padding:2px 8px}
+.date{font-size:12px;font-weight:700;color:var(--mute)}
+.card h3{margin-top:8px;font-size:19px;font-weight:900;line-height:1.36;letter-spacing:-.02em}
+.who{margin-top:6px;font-size:14px;color:var(--sub)}
+.who b{color:var(--accent);font-weight:800;margin-right:4px}
+.inside{list-style:none;margin:12px 16px 0;padding:10px 12px;background:var(--bg);border-radius:var(--r-s)}
+.inside li{position:relative;padding:4px 0 4px 18px;font-size:14.5px;line-height:1.5}
+.inside li::before{content:"";position:absolute;left:2px;top:12px;width:8px;height:8px;border-radius:2px;background:var(--hl);border:1.5px solid var(--ink)}
+.pv{display:block;position:relative;margin:14px 16px 0;border:1.5px solid var(--ink);border-radius:var(--r-s);overflow:hidden;aspect-ratio:4/3;background:#EEE9DF}
+.pv img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.pv::after{content:"미리보기";position:absolute;right:8px;bottom:8px;font-size:11.5px;font-weight:800;background:var(--ink);color:#fff;border-radius:var(--r-pill);padding:3px 9px}
+.pv-text{margin:14px 16px 0;border:1.5px solid var(--ink);border-radius:var(--r-s);background:var(--navy);color:#fff;padding:18px 16px}
+.pv-text small{display:block;font-size:12px;font-weight:800;color:var(--hl)}
+.pv-text p{margin-top:6px;font-size:16px;font-weight:800;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font-size:12.5px;font-weight:700;border:1px solid rgba(255,255,255,.5);border-radius:var(--r-pill);padding:2px 9px}
+.card .btn{margin:16px 16px 18px;font-size:16px;padding:13px 12px}
+
+/* 자주 막히는 곳 */
+.stuck{margin-top:20px;background:var(--paper);border:var(--bd);border-radius:var(--r-m);box-shadow:var(--sh);overflow:hidden}
+.stuck li{list-style:none;padding:14px 14px;border-top:1px solid var(--line)}
+.stuck li:first-child{border-top:0}
+.stuck b{display:block;font-size:16px;line-height:1.45}
+.stuck b::before{content:"증상";display:inline-block;font-size:11.5px;font-weight:900;color:#fff;background:var(--warn);border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:2px}
+.stuck p{margin-top:6px;font-size:14.5px;color:var(--sub);line-height:1.6;padding-left:12px;border-left:3px solid var(--hl)}
+.stuck p a{color:var(--ink);font-weight:800}
+
+/* 내려받기 */
+.dl{margin-top:18px;display:grid;gap:12px}
+@media (min-width:600px){.dl{grid-template-columns:1fr 1fr}}
+.dl a{display:block;text-decoration:none;background:var(--paper);border:var(--bd);border-radius:var(--r-m);box-shadow:var(--sh-s);padding:14px}
+.dl small{display:inline-block;font-size:11.5px;font-weight:900;color:#fff;background:var(--accent);border-radius:5px;padding:1px 7px}
+.dl b{display:block;margin-top:6px;font-size:17px;font-weight:900}
+.dl span{display:block;margin-top:4px;font-size:14px;color:var(--sub);line-height:1.5}
+.dl em{display:block;margin-top:8px;font-style:normal;font-size:14px;font-weight:900;color:var(--accent)}
+
+/* 오카방 */
+.oka{margin-top:20px;background:var(--navy);color:#fff;border:var(--bd);border-radius:var(--r-l);box-shadow:var(--sh);padding:26px 18px 22px;text-align:center}
+.oka p{font-size:16.5px;font-weight:800;line-height:1.55}
+.oka .btn{font-size:19px;padding:18px 14px;margin-top:18px}
+
+/* 변경 기록 */
+.log{margin-top:20px;width:100%;border-collapse:separate;border-spacing:0;background:var(--paper);border:var(--bd);border-radius:var(--r-m);overflow:hidden;box-shadow:var(--sh-s);font-size:14.5px}
+.log th{background:var(--navy);color:#fff;font-weight:800;text-align:left;padding:10px 12px;font-size:13.5px}
+.log td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;line-height:1.5}
+.log td:first-child{white-space:nowrap;font-weight:800;width:1%}
+.log tr.new td{background:var(--accent-soft)}
+
+footer{padding:56px var(--pad) 110px;text-align:center;font-size:12.5px;color:var(--mute);line-height:1.7}
+
+/* 하단 고정 바 */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(242,236,224,.96) 30%)}
+.sticky a{display:block;max-width:calc(var(--col) - 2*var(--pad));margin:0 auto;text-align:center;text-decoration:none;background:#FEE500;color:#191600;font-weight:900;font-size:15.5px;border:var(--bd);border-radius:var(--r-m);box-shadow:var(--sh-s);padding:11px 10px}
+
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;z-index:30;background:var(--ink);color:#fff;font-size:14px;font-weight:700;border-radius:var(--r-pill);padding:9px 16px;transition:.2s;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 머리 -->
+<header class="hero" id="top">
+  <span class="badge">그밤PD 무료 키트</span>
+  <h1 class="h1">그밤PD<br><span class="hl">AI 왕초보</span> 키트</h1>
+  <p class="tag">15년차 직장인이 밤마다 쓰는 AI, 처음부터 한 주소로</p>
+  <p class="lead">안녕하세요, 그밤PD예요.<br>회사 일과 집안일, 노래 만들기까지 제가 AI에게 맡기는 방법을 여기 다 모았어요. 필요한 칸부터 골라서 복사해 보세요!</p>
+  <div class="meta">
+    <div><b>대상</b><span>AI를 처음 써 보는 40·50대, 회사 일에 써 보고 싶은 직장인</span></div>
+    <div><b>준비물</b><span>휴대폰 하나. 5부 메뉴 이름은 컴퓨터 화면 기준이에요.</span></div>
+    <div><b>비용</b><span>무료 계정으로 시작해요.</span></div>
+  </div>
+  <div class="save">
+    <b>한 주소만 저장하세요</b>
+    <span>새 내용은 이 주소에 계속 추가됩니다.</span>
+    <small>마지막 업데이트 2026.11.27</small>
+  </div>
+  <a class="btn kakao" href="https://open.kakao.com/o/glxOtmDi" target="_blank" rel="noopener">새 자료 알림 · 막히면 질문은 오카방에서<small>오픈카톡 「AI 왕초보 시작하기」</small></a>
+</header>
+
+<!-- 목차 바 -->
+<nav class="toc" aria-label="목차">
+  <div class="toc-in">
+    <a href="#s0"><i>0</i>보는 순서</a>
+    <a href="#p1"><i>1부</i>처음 시작</a>
+    <a href="#p2"><i>2부</i>생활</a>
+    <a href="#p3"><i>3부</i>업무</a>
+    <a href="#p4"><i>4부</i>꿀팁</a>
+    <a href="#p5"><i>5부</i>클로드</a>
+    <a href="#p6"><i>6부</i>노래·플리</a>
+    <a href="#p7"><i>7부</i>영상 연출</a>
+    <a href="#p99"><i>99</i>막힐 때</a>
+    <a href="#dl">내려받기</a>
+    <a href="#more">더 받기</a>
+    <a href="#okabang">오카방</a>
+    <a href="#log">변경 기록</a>
+  </div>
+</nav>
+
+<!-- 0 보는 순서 -->
+<section class="sec" id="s0">
+  <div class="sec-top"><span class="eyebrow">0 · 보는 순서</span><button class="linkbtn" data-link="s0">링크 복사</button></div>
+  <h2 class="h2">지금 내 상태에 맞는<br><span class="hl">시작점</span>을 고르세요</h2>
+  <div class="route">
+    <a href="#p1-1"><i>1</i><div><b>AI를 한 번도 안 써 봤어요</b><span>1부를 1-1부터 순서대로</span></div><em>›</em></a>
+    <a href="#p1-3"><i>2</i><div><b>써 봤는데 답이 별로예요</b><span>1-3 잘 묻는 공식 → 4부 꿀팁</span></div><em>›</em></a>
+    <a href="#p2"><i>3</i><div><b>오늘 당장 할 일이 있어요</b><span>2부 생활 · 3부 업무에서 골라 복사</span></div><em>›</em></a>
+    <a href="#p5"><i>4</i><div><b>클로드를 써 보고 싶어요</b><span>5부 클로드로 한 단계 더</span></div><em>›</em></a>
+    <a href="#p6"><i>5</i><div><b>AI로 노래·채널을 해 보고 싶어요</b><span>6부 수노로 노래·플리 채널</span></div><em>›</em></a>
+    <a href="#p7"><i>6</i><div><b>AI 영상의 카메라 말이 궁금해요</b><span>7부 카메라 연출 사전</span></div><em>›</em></a>
+    <a href="#p99"><i>7</i><div><b>하다가 막혔어요</b><span>99 자주 막히는 곳</span></div><em>›</em></a>
+  </div>
+
+  <div class="item" id="s0-copy">
+    <div class="item-h"><i>0-1</i><h3>복사해서 쓰는 법</h3></div>
+    <ol class="steps">
+      <li>점선 상자 오른쪽 아래 <b>복사</b>를 눌러요.</li>
+      <li>AI 앱의 글 쓰는 칸을 길게 누르고 <b>붙여넣기</b>를 눌러요.</li>
+      <li>주황색 <b class="k">[ ]</b> 안을 내 상황으로 바꿔서 보내요.</li>
+    </ol>
+    <p class="note">복사 버튼이 안 되면 <a href="#p99-copy">99의 「복사 버튼을 눌러도 붙여넣기가 안 돼요」</a>를 봐요.</p>
+  </div>
+</section>
+
+<!-- 1부 -->
+<section class="sec" id="p1">
+  <div class="sec-top"><span class="eyebrow">1부 · 처음 시작하기</span><button class="linkbtn" data-link="p1">링크 복사</button></div>
+  <h2 class="h2">설치하고, 첫 질문 보내고,<br><span class="hl">잘 묻는 법</span>까지</h2>
+
+  <div class="item" id="p1-1">
+    <div class="item-h"><i>1-1</i><h3>앱 설치와 가입, 진짜 앱인지 먼저 봐요</h3></div>
+    <ol class="steps">
+      <li><b>하나만 골라요.</b> 챗GPT·제미나이·클로드 가운데 지금 쓰는 구글 계정이나 이메일로 바로 가입되는 곳, 회사 일에 쓸 거면 회사가 허용한 곳.</li>
+      <li><b>앱 찾기.</b> 아이폰은 App Store, 갤럭시는 Play 스토어에서 이름을 검색해요.</li>
+      <li><b>개발사 이름 확인.</b> 앱 이름 아래 개발사가 아래 표와 같은 앱만 설치해요.</li>
+      <li><b>가입.</b> 앱을 열고 쓰던 구글 계정이나 이메일로 들어가요.</li>
+    </ol>
+    <table class="tbl k3">
+      <thead><tr><th>AI</th><th>개발사</th><th>컴퓨터에서 쓸 때 주소</th></tr></thead>
+      <tbody>
+        <tr><td>챗GPT</td><td>OpenAI</td><td>chatgpt.com</td></tr>
+        <tr><td>클로드</td><td>Anthropic<small>앱 이름 「Claude by Anthropic」</small></td><td>claude.ai</td></tr>
+        <tr><td>제미나이</td><td>Google</td><td>gemini.google.com</td></tr>
+      </tbody>
+    </table>
+    <p class="ok">글을 쓰는 칸이 화면 아래에 보여요. 여기에 첫 질문을 보내요.</p>
+    <p class="note"><b>앱 설치가 망설여지면</b> 카카오톡 안에서도 챗GPT를 쓸 수 있어요. 카카오톡 아래쪽 채팅 탭을 열고, 위쪽의 ChatGPT 버튼을 눌러요.</p>
+  </div>
+
+  <div class="item" id="p1-2">
+    <div class="item-h"><i>1-2</i><h3>첫 질문 보내기, AI가 먼저 묻게 해요</h3></div>
+    <p>무엇을 시킬지 모르겠으면 AI에게 나를 인터뷰하게 해요.</p>
+    <div class="pr">
+      <span class="pr-label">첫 질문</span>
+<pre>나는 AI를 처음 써 봐. 어려운 말은 빼고 한 단계씩 알려 줘.
+내가 AI로 줄일 수 있는 일을 찾고 싶어. 나한테 질문을 5개 해 줘.
+한 번에 하나씩 묻고, 내 답을 들은 다음에 다음 질문으로 넘어가.
+다 묻고 나면 내가 오늘 바로 해 볼 일 3개를 골라 줘.</pre>
+      <div class="pr-foot"><button class="copy">복사</button></div>
+    </div>
+    <p class="ok">AI가 질문 하나를 먼저 보내요. 평소 말하듯 답하면 다음 질문이 와요.</p>
+  </div>
+
+  <div class="item" id="p1-3">
+    <div class="item-h"><i>1-3</i><h3>잘 묻는 공식, 네 칸만 채워요</h3></div>
+    <p>그밤PD Q&amp;A 100선 02장의 질문 공식이에요. 이 순서로 적어요.</p>
+    <div class="formula">
+      <div><small>1</small><b>상황</b></div>
+      <div><small>2</small><b>원하는 일</b></div>
+      <div><small>3</small><b>읽을 사람</b></div>
+      <div><small>4</small><b>결과 모양</b></div>
+    </div>
+    <div class="compare">
+      <div class="bad"><small>짧게 물으면</small>송년회 공지 써 줘.</div>
+      <div><small>네 칸을 채우면</small>우리 팀 12명이 12월 19일 금요일 저녁에 송년회를 해.<br>참석할 수 있는지 묻는 공지를 써 줘.<br>팀원들이 단톡방에서 휴대폰으로 읽어.<br>5줄 이내로, 날짜·장소·회비는 한 줄씩 따로.</div>
+    </div>
+    <div class="pr">
+      <span class="pr-label">빈칸 채우기</span>
+<pre>상황: <u>[지금 무슨 일이 있는지]</u>
+원하는 일: <u>[AI가 해 줄 일 하나]</u>
+읽을 사람: <u>[누가, 어디서 읽는지]</u>
+결과 모양: <u>[몇 줄 / 표 / 카톡 한 화면 / 번호 목록]</u></pre>
+      <div class="pr-foot"><button class="copy">복사</button></div>
+    </div>
+    <a class="more-link" href="#more-qa100">질문 공식 Q&amp;A 10개는 100선 02장에 <em>›</em></a>
+  </div>
+
+  <div class="item" id="p1-4">
+    <div class="item-h"><i>1-4</i><h3>사진으로 묻기</h3></div>
+    <ol class="steps">
+      <li><b>사진 올리기.</b> 휴대폰 앱은 입력창 옆 <b>+</b> 버튼을 눌러 카메라로 찍거나 사진을 골라요. 컴퓨터에서는 <b>+</b>를 누르고 챗GPT는 <b>「사진 및 파일 추가」</b>, 클로드는 <b>「파일 업로드 또는 추가」</b>, 제미나이는 <b>「파일 업로드」</b>를 눌러요.</li>
+      <li><b>한 줄 같이 보내기.</b> 사진만 보내지 말고 알고 싶은 것을 아래처럼 적어요.</li>
+    </ol>
+    <table class="tbl">
+      <thead><tr><th>찍을 것</th><th>같이 보낼 문장</th></tr></thead>
+      <tbody>
+        <tr><td>잎이 누렇게 변한 화분</td><td><span>잎 상태로 볼 때 원인 후보 3개와, 내가 집에서 확인할 것을 순서대로 알려 줘.</span><br><button class="rc">복사</button></td></tr>
+        <tr><td>이번 달 영수증 여러 장</td><td><span>영수증마다 날짜·가게·금액을 표로 옮겨 줘. 흐려서 안 보이는 칸은 「읽기 어려움」으로 써 줘.</span><br><button class="rc">복사</button></td></tr>
+        <tr><td>가구 조립 설명서 한 쪽</td><td><span>그림 순서를 글로 풀어서 번호 목록으로 써 줘. 부품 이름은 그림에 적힌 대로 써 줘.</span><br><button class="rc">복사</button></td></tr>
+        <tr><td>두 제품 뒷면의 성분표</td><td><span>두 제품을 같은 칸으로 비교하는 표를 만들어 줘. 사진에 없는 내용은 「사진에 없음」으로 써 줘.</span><br><button class="rc">복사</button></td></tr>
+        <tr><td>책이나 신문 한 쪽</td><td><span>이 쪽 내용을 중학생도 알아듣게 다섯 줄로 줄여 줘.</span><br><button class="rc">복사</button></td></tr>
+      </tbody>
+    </table>
+    <p class="warn"><b>올리기 전에</b> 얼굴, 주소, 차량번호, 아이 이름표처럼 남에게 보이면 곤란한 부분은 가리고 찍어요. 금액·날짜처럼 숫자 하나가 중요한 사진은 답을 받은 뒤 원본과 다시 맞춰 봐요.</p>
+    <p class="note"><b>비추면서 말로 묻기</b> 제미나이 휴대폰 앱의 「Gemini Live」에서 카메라를 켜면, 비추는 것을 보고 답해요.</p>
+  </div>
+
+  <div class="item" id="p1-5">
+    <div class="item-h"><i>1-5</i><h3>말로 묻기</h3></div>
+    <table class="tbl">
+      <thead><tr><th>방법</th><th>이렇게 해요</th></tr></thead>
+      <tbody>
+        <tr><td>받아쓰기</td><td>휴대폰 자판의 마이크 모양을 누르고 말하면 글자로 바뀌어 입력창에 들어가요. 고친 뒤 보내요.</td></tr>
+        <tr><td>음성 대화</td><td>음성 대화가 되는 앱에서는 전화하듯 말로 주고받아요.</td></tr>
+      </tbody>
+    </table>
+    <div class="pr">
+      <span class="pr-label">말로 연습하기</span>
+<pre>내일 아침 회의에서 <u>[이번 달 실적이 목표보다 낮은 이유]</u>를 1분 안에 말해야 해.
+지금 내가 말로 연습해 볼게. 다 듣고 나서
+빠진 내용 하나와 줄여도 되는 말 하나만 알려 줘.</pre>
+      <div class="pr-foot"><button class="copy">복사</button></div>
+    </div>
+    <p class="warn"><b>주의</b> 주변에 사람이 있는 곳에서는 개인정보나 회사 이야기를 말하지 않아요.</p>
+  </div>
+
+  <div class="item" id="p1-6">
+    <div class="item-h"><i>1-6</i><h3>최신 정보는 날짜와 링크를 붙여 물어요</h3></div>
+    <p>요금, 제도, 일정처럼 바뀌는 내용은 질문에 오늘 날짜를 적고, 어디서 찾았는지 링크를 달라고 해요.</p>
+    <div class="pr">
+      <span class="pr-label">검색해서 묻기</span>
+<pre><u>[2026년 11월 25일]</u> 기준으로 인터넷에서 찾아서 답해 줘.
+궁금한 것: <u>[실손보험 청구 방법이 올해 바뀐 게 있는지]</u>
+답마다 찾은 곳의 링크와, 그 글이 올라온 날짜를 붙여 줘.
+찾지 못한 것은 「찾지 못함」이라고 써 줘.</pre>
+      <div class="pr-foot"><button class="copy">복사</button></div>
+    </div>
+    <p class="ok">답에 링크가 붙어 있어요. 링크를 눌러 그 글에 같은 내용이 있는지, 언제 쓴 글인지 봐요.</p>
+  </div>
+</section>
+
+<!-- 2부 생활 -->
+<section class="sec" id="p2">
+  <div class="sec-top"><span class="eyebrow">2부 · 생활 프롬프트</span><button class="linkbtn" data-link="p2">링크 복사</button></div>
+  <h2 class="h2">복사해서<br><span class="hl">[ ] 안만</span> 내 상황으로 바꾸세요</h2>
+  <p class="lead">챗GPT·제미나이·클로드 어디에 붙여 넣어도 돼요.</p>
+  <div class="prompts">
+
+    <div class="pr" id="p2-1">
+      <div class="pr-head"><i>2-1</i><h3>부모님 병원 가기 전, 물어볼 것 정리</h3></div>
+<pre>우리 <u>[아버지]</u>가 <u>[무릎이 아파서]</u> <u>[정형외과]</u>에 가셔. 지금 상태는 <u>[계단을 내려갈 때 아프고, 2주쯤 됐어]</u>.
+진료실에서 의사 선생님께 물어볼 질문을 중요한 순서로 5개만 만들어 줘.
+보면서 읽을 수 있게 한 줄씩 짧게 써 줘. 병명이나 약은 짐작해서 쓰지 마.</pre>
+      <div class="pr-foot"><p><b>주의</b> 병명과 치료는 의사에게 들어요.</p><button class="copy">복사</button></div>
+    </div>
+
+    <div class="pr" id="p2-2">
+      <div class="pr-head"><i>2-2</i><h3>경조사 문자, 세 가지 길이로</h3></div>
+<pre><u>[거래처 부장님]</u>의 <u>[부친상]</u> 소식을 들었어. 나와는 <u>[3년쯤 같이 일한 사이]</u>야.
+문자로 보낼 인사를 3가지 써 줘. 모두 존댓말로, 3줄 이내.
+하나는 아주 짧게, 하나는 조금 마음이 담기게, 하나는 <u>[조의금을 계좌로 보냈다]</u>는 말을 넣어서.</pre>
+      <div class="pr-foot"><p><b>주의</b> 보내기 전에 이름과 호칭을 한 번 더 봐요.</p><button class="copy">복사</button></div>
+    </div>
+
+    <div class="pr" id="p2-3">
+      <div class="pr-head"><i>2-3</i><h3>아이 학교·학원 안내문 세 줄 요약</h3></div>
+<pre>아래는 <u>[아이 학교]</u>에서 온 안내문이야. 이 세 가지만 뽑아서 짧게 정리해 줘.
+1) 내가 해야 할 일과 마감 날짜
+2) 준비물
+3) 내야 하는 돈
+안내문에 없는 내용은 「안내문에 없음」이라고 써 줘.
+
+<u>[안내문 붙여 넣기, 또는 사진 올리기]</u></pre>
+      <div class="pr-foot"><p><b>주의</b> 날짜와 금액은 안내문 원본과 한 번 맞춰 봐요.</p><button class="copy">복사</button></div>
+    </div>
+
+    <div class="pr" id="p2-4">
+      <div class="pr-head"><i>2-4</i><h3>연말정산, 챙길 서류 체크 목록</h3></div>
+<pre>나는 <u>[회사원]</u>이고, 가족은 <u>[아내, 중학생 아이 1명, 따로 사시는 어머니]</u>야.
+올해 쓴 돈 가운데 <u>[안경, 아이 교복, 어머니 병원비, 월세]</u>가 있어.
+연말정산 때 챙길 서류를 체크 목록으로 만들어 줘.
+연말정산 간소화 자료에 나오는 것과 내가 따로 받아야 하는 것을 나눠 줘.
+확실하지 않은 항목은 「회사·국세청에 확인」이라고 표시해 줘.</pre>
+      <div class="pr-foot"><p><b>주의</b> 공제가 되는지는 회사 담당자나 국세청 안내로 확인해요.</p><button class="copy">복사</button></div>
+    </div>
+
+    <div class="pr" id="p2-5">
+      <div class="pr-head"><i>2-5</i><h3>주말 가족 나들이 동선 짜기</h3></div>
+<pre>이번 <u>[토요일]</u>에 <u>[서울 강서구]</u>에서 <u>[차로]</u> 가족 <u>[4명, 초등학생 2명]</u>이 나들이를 가.
+<u>[오전 10시]</u>에 나가서 <u>[오후 6시]</u>까지 집에 와야 해.
+<u>[아이들이 뛰어놀 곳, 점심, 비 오면 갈 실내 한 곳]</u>을 넣어서 시간표로 짜 줘.
+운영 시간과 입장료는 쓰지 말고 「확인 필요」라고만 표시해 줘.</pre>
+      <div class="pr-foot"><p><b>주의</b> 쉬는 날과 입장료는 그곳 공식 안내에서 봐요.</p><button class="copy">복사</button></div>
+    </div>
+
+    <div class="pr" id="p2-6">
+      <div class="pr-head"><i>2-6</i><h3>곤란한 단톡방, 부드러운 답장</h3></div>
+<pre><u>[동창 단톡방]</u>에 <u>[모임 회비를 올리자]</u>는 말이 나왔어.
+나는 <u>[지금은 부담돼서 반대]</u>인데, 분위기를 깨고 싶지 않아.
+내 생각을 부드럽게 전하는 답장을 3가지 써 줘. 각각 2~3줄로.
+
+앞 대화: <u>[대화 붙여 넣기]</u></pre>
+      <div class="pr-foot"><p><b>주의</b> 앞 대화에서 다른 사람 이름과 전화번호는 지우고 넣어요.</p><button class="copy">복사</button></div>
+    </div>
+
+    <div class="pr" id="p2-7">
+      <div class="pr-head"><i>2-7</i><h3>건강검진 결과지, 쉬운 말로 읽기</h3></div>
+<pre>아래는 내 건강검진 결과지 일부야.
+1) 처음 보는 용어를 쉬운 말로 풀어 줘.
+2) 결과지에 참고 범위를 벗어났다고 표시된 항목만 골라 줘.
+3) 다음 진료 때 의사에게 물어볼 질문을 3개 만들어 줘.
+병이 있다, 없다는 판단하지 마.
+
+<u>[결과지 내용 붙여 넣기, 또는 사진 올리기]</u></pre>
+      <div class="pr-foot"><p><b>주의</b> 진단이 아니에요. 결과 해석은 의사와 상담해요. 이름·주민번호는 가리고 올려요.</p><button class="copy">복사</button></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 3부 업무 -->
+<section class="sec" id="p3">
+  <div class="sec-top"><span class="eyebrow">3부 · 업무 프롬프트</span><button class="linkbtn" data-link="p3">링크 복사</button></div>
+  <h2 class="h2">15년차 직장인이<br><span class="hl">회사에서 맡기는 일</span> 8가지</h2>
+  <div class="prompts">
+
+    <div class="pr" id="p3-1">
+      <div class="pr-head"><i>3-1</i><h3>회사 자료, 넣기 전에 바꿀 것</h3></div>
+      <p class="txt" style="margin-top:8px;font-size:14.5px">먼저 회사가 AI 사용을 허용하는지, 어떤 도구를 허용하는지 확인해요. 그다음 아래처럼 바꿔서 넣어요.</p>
+      <table class="tbl">
+        <thead><tr><th>들어 있는 것</th><th>이렇게 바꿔요</th></tr></thead>
+        <tbody>
+          <tr><td>사람 이름</td><td>[담당자A], [담당자B]</td></tr>
+          <tr><td>거래처·고객 이름</td><td>[거래처1], [고객1]</td></tr>
+          <tr><td>전화번호·이메일·주소</td><td>지우고 넣어요.</td></tr>
+          <tr><td>계산에 안 쓰는 금액</td><td>[금액]</td></tr>
+          <tr><td>고객 명단, 공개 전 자료, 영업비밀</td><td>회사 승인 없이 넣지 않아요.</td></tr>
+        </tbody>
+      </table>
+<pre>아래 글의 <u>[담당자A]</u>, <u>[거래처1]</u> 같은 괄호 이름은 내가 바꿔 둔 이름이야.
+답할 때도 괄호 이름을 그대로 써 줘. 진짜 이름을 짐작해서 채우지 마.
+
+<u>[바꿔 둔 글 붙여 넣기]</u></pre>
+      <div class="pr-foot"><p><b>다음</b> 답을 받으면 괄호 이름을 내가 진짜 이름으로 바꿔요.</p><button class="copy">복사</button></div>
+    </div>
+
+    <div class="pr" id="p3-2">
+      <div class="pr-head"><i>3-2</i><h3>흩어진 메모로 주간 보고</h3></div>
+<pre>이번 주에 한 일을 생각나는 대로 적을게. 주간 보고로 정리해 줘.
+칸: 한 일 / 결과·숫자 / 다음 주 할 일 / 도움이 필요한 것
+- 읽을 사람: <u>[팀장님]</u>
+- 칸마다 3줄 이내
+- 메모에 없는 숫자나 결과는 만들지 말고 「(확인)」으로 비워 둬
+
+메모: <u>[이번 주 메모 붙여 넣기]</u></pre>
+      <div class="pr-foot"><p><b>다음</b> 매주 쓴다면 클로드 프로젝트에 넣어 둬요(5부 4칸).</p><button class="copy">복사</button></div>
+    </div>
+
+    <div class="pr" id="p3-3">
+      <div class="pr-head"><i>3-3</i><h3>회의 메모를 할 일 표로</h3></div>
+<pre>아래는 오늘 <u>[주간 회의]</u>에서 받아 적은 메모야.
+1. 할 일 표: 누가 / 무엇을 / 언제까지
+2. 내 이름은 <u>[담당자A]</u>야. 내 할 일은 표 위에 따로 적어 줘.
+3. 참석자 단톡방에 올릴 공유 글을 3줄로.
+메모에 담당자나 날짜가 없으면 「안 정함」으로 남겨 줘.
+
+메모: <u>[붙여 넣기]</u></pre>
+      <div class="pr-foot"><p><b>확인</b> 「안 정함」 칸은 회의에 있던 사람에게 물어 채워요.</p><button class="copy">복사</button></div>
+    </div>
+
+    <div class="pr" id="p3-4">
+      <div class="pr-head"><i>3-4</i><h3>메일을 내 말투로</h3></div>
+<pre>아래는 내가 예전에 보낸 메일 <u>[2]</u>개야. 이름과 숫자는 지웠어.
+먼저 내 말투의 특징을 3줄로 적고, 그 말투로 새 메일을 써 줘.
+- 받는 사람: <u>[다른 팀 차장님, 여러 번 같이 일함]</u>
+- 할 말: <u>[요청한 자료를 이번 주 금요일까지 받고 싶다]</u>
+- 첫 문장에 용건, 마지막 문장에 회신 기한
+- 내가 말하지 않은 약속이나 날짜는 ( )로 비워 둬
+
+예전 메일: <u>[붙여 넣기]</u></pre>
+      <div class="pr-foot"><p><b>확인</b> 받는 사람·날짜·첨부는 내 눈으로 보고 내가 보내요.</p><button class="copy">복사</button></div>
+    </div>
+
+    <div class="pr" id="p3-5">
+      <div class="pr-head"><i>3-5</i><h3>엑셀 수식은 말로 주문</h3></div>
+<pre>엑셀 수식을 하나 만들어 줘.
+- 표: <u>[A열 거래처, B열 마감일, C열 상태(완료/미완료)]</u>, 데이터는 <u>[2~200행]</u>
+- 하고 싶은 것: <u>[마감일이 오늘보다 지났는데 상태가 미완료인 줄의 개수]</u>
+- 결과를 넣을 칸: <u>[E2]</u>
+수식 한 줄과, 그 수식이 하는 일을 한 줄로 설명해 줘.
+결과가 맞는지 내가 손으로 세어 볼 방법도 한 줄로 알려 줘.</pre>
+      <div class="pr-foot"><p><b>막히면</b> 오류 글자(예: #NAME?)를 그대로 붙여 다시 물어요.</p><button class="copy">복사</button></div>
+    </div>
+
+    <div class="pr" id="p3-6">
+      <div class="pr-head"><i>3-6</i><h3>긴 보고서, 결론과 예상 질문부터</h3></div>
+<pre>첨부한 보고서를 <u>[본부장님]</u>께 <u>[5분]</u> 안에 보고해야 해.
+1. 결론 한 문장
+2. 그 결론을 받쳐 주는 숫자나 사실 3개, 각각 보고서 몇 쪽에 있는지
+3. <u>[본부장님]</u>이 물어볼 만한 질문 5개와, 보고서 안에서 찾은 답
+보고서에 답이 없는 질문은 「보고서에 없음」으로 표시해 줘.</pre>
+      <div class="pr-foot"><p><b>확인</b> 쪽 번호를 따라가 숫자가 맞는지 봐요.</p><button class="copy">복사</button></div>
+    </div>
+
+    <div class="pr" id="p3-7">
+      <div class="pr-head"><i>3-7</i><h3>발표 뼈대, 한 문장부터</h3></div>
+<pre><u>[다음 주 팀장 회의]</u>에서 <u>[새 업무 방식 도입]</u>을 제안하는 <u>[10]</u>분 발표를 해.
+듣는 사람: <u>[팀장 6명, 숫자를 중요하게 봄]</u>
+1. 내가 하고 싶은 말을 한 문장으로 정리해 줘.
+2. 그 말을 받쳐 줄 근거 3개
+3. 장마다 「화면에 쓸 한 줄 / 내가 말할 것」으로 <u>[8]</u>장 이내
+4. 듣는 사람이 반대할 만한 점 2개와 대답
+내가 준 자료에 없는 숫자는 만들지 마.</pre>
+      <div class="pr-foot"><p><b>다음</b> 표를 받으면 뺄 장부터 빼고 슬라이드를 만들어요.</p><button class="copy">복사</button></div>
+    </div>
+
+    <div class="pr" id="p3-8">
+      <div class="pr-head"><i>3-8</i><h3>후배 글에 고칠 점, 기분 안 상하게</h3></div>
+<pre>아래는 <u>[입사 2년 차 후배]</u>가 쓴 <u>[거래처 제안서 초안]</u>이야.
+1. 고칠 점을 중요한 순서로 3개만. 각각 「어디 / 무엇이 문제 / 이렇게 바꾸면」
+2. 잘된 점 하나
+3. 이 내용을 후배에게 보낼 메시지로, <u>[부드러운 존댓말]</u> 5줄 이내
+
+초안: <u>[붙여 넣기]</u></pre>
+      <div class="pr-foot"><p><b>주의</b> 후배 이름과 거래처 이름은 3-1처럼 바꿔서 넣어요.</p><button class="copy">복사</button></div>
+    </div>
+
+  </div>
+  <a class="more-link" href="#more-work30">회의 메모·메일 말투·엑셀 수식·발표 표, 확인 체크까지 있는 지시문 30개는 「퇴근 후 AI 30」에 <em>›</em></a>
+</section>
+
+<!-- 4부 꿀팁 -->
+<section class="sec" id="p4">
+  <div class="sec-top"><span class="eyebrow">4부 · 꿀팁</span><button class="linkbtn" data-link="p4">링크 복사</button></div>
+  <h2 class="h2">같은 AI라도<br><span class="hl">이렇게 쓰면</span> 답이 달라져요</h2>
+
+  <div class="item" id="p4-1">
+    <div class="item-h"><i>4-1</i><h3>지어낸 답 줄이기: 모르면 모른다고</h3></div>
+    <p>AI는 자신 있는 말투로 틀릴 때가 있어요. 설정에 아래 문장을 한 번 넣어 두면 새 대화에서도 이 기준으로 답해요.</p>
+    <ol class="steps">
+      <li><b>챗GPT</b> 왼쪽 아래 내 이름 → <b>「설정」</b> → <b>「개인 맞춤 설정」</b> → <b>「사용자 지정 지침」</b></li>
+      <li><b>클로드</b> 왼쪽 아래 내 이름 → <b>「설정」</b> → <b>「내 Claude」</b> → <b>「Claude 지침」</b></li>
+      <li>아래 문장을 붙여 넣고 저장해요.</li>
+    </ol>
+    <div class="pr">
+      <span class="pr-label">설정 칸에 붙여 넣을 문장</span>
+<pre>확실한 것과 짐작한 것을 나눠서 답해 줘.
+모르는 건 모른다고 말해 줘. 빈칸을 그럴듯한 말로 채우지 마.
+숫자·날짜·금액·법과 제도는 어디서 나온 내용인지 같이 적어 줘.
+내가 준 자료에 없는 내용은 「자료에 없음」이라고 써 줘.</pre>
+      <div class="pr-foot"><button class="copy">복사</button></div>
+    </div>
+    <p class="note">그래도 숫자·날짜·돈은 원래 자료에서 직접 확인해요.</p>
+  </div>
+
+  <div class="item" id="p4-2">
+    <div class="item-h"><i>4-2</i><h3>고쳐 달라는 말: 처음부터 다시 묻지 말고 이어서</h3></div>
+    <table class="tbl">
+      <thead><tr><th>이럴 때</th><th>같은 대화에 이어서 보낼 말</th></tr></thead>
+      <tbody>
+        <tr><td>내용은 좋은데 말투가 딱딱해요</td><td><span>숫자·날짜·이름은 그대로 두고 말투만 부드러운 존댓말로 바꿔 줘.</span><br><button class="rc">복사</button></td></tr>
+        <tr><td>같은 말이 계속 나와요</td><td><span>새로운 정보가 없는 문장은 지우고, 같은 말은 하나로 합쳐 줘.</span><br><button class="rc">복사</button></td></tr>
+        <tr><td>길어서 안 읽혀요</td><td><span>첫 줄에 결론, 이유는 세 개, 전체 300자 안으로 다시 써 줘.</span><br><button class="rc">복사</button></td></tr>
+        <tr><td>휴대폰으로 보낼 글이에요</td><td><span>카카오톡 한 화면 안에 들어가게 줄여 줘.</span><br><button class="rc">복사</button></td></tr>
+        <tr><td>한 군데만 마음에 안 들어요</td><td><span>나머지는 그대로 두고 첫 문장만 다시 써 줘.</span><br><button class="rc">복사</button></td></tr>
+        <tr><td>내가 안 한 일을 써 놨어요</td><td><span>내가 말하지 않은 경험은 지어내지 말고, 그 문장은 빼 줘.</span><br><button class="rc">복사</button></td></tr>
+        <tr><td>부모님께 보여 드릴 글이에요</td><td><span>부모님께 설명하듯 쉬운 말로 다시 써 줘. 전문 용어는 풀어서.</span><br><button class="rc">복사</button></td></tr>
+        <tr><td>뭐가 별로인지 나도 모르겠어요</td><td><span>방향이 다른 답 두 개를 더 써 주고, 무엇이 다른지 한 줄씩 적어 줘.</span><br><button class="rc">복사</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="item" id="p4-3">
+    <div class="item-h"><i>4-3</i><h3>새 대화를 여는 때</h3></div>
+    <div class="two">
+      <div><b>같은 대화에서 이어서</b><ul><li>같은 글을 고치고 다듬을 때</li><li>앞에서 정한 조건을 계속 써야 할 때</li></ul></div>
+      <div><b>새 대화로</b><ul><li>다른 일로 넘어갈 때</li><li>앞에서 한 말을 자꾸 놓칠 때</li><li>대화가 아주 길어졌을 때</li></ul></div>
+    </div>
+    <p>새 대화로 넘어가기 전에, 지금 대화에 이 문장을 보내요.</p>
+    <div class="pr">
+      <span class="pr-label">넘어가기 전 메모</span>
+<pre>지금까지 이 대화에서 정한 것을 새 대화에 붙일 메모로 정리해 줘.
+칸: 목표 / 정한 것 / 하지 말 것 / 다음에 할 일
+10줄 이내로.</pre>
+      <div class="pr-foot"><button class="copy">복사</button></div>
+    </div>
+    <p class="ok">받은 메모를 복사해 새 대화 첫 줄에 붙여 넣으면 이어서 일할 수 있어요. 새 대화는 클로드는 왼쪽 메뉴 <b>「새로 만들기」</b>, 챗GPT·제미나이는 <b>「새 채팅」</b>으로 열어요.</p>
+  </div>
+
+  <div class="item" id="p4-4">
+    <div class="item-h"><i>4-4</i><h3>넣으면 안 되는 정보</h3></div>
+    <p>인터넷 공개 게시판에 올리기 곤란한 정보는 AI에도 넣지 않아요.</p>
+    <div class="nolist">
+      <div><b>나를 증명하는 번호</b><span>주민번호, 여권번호, 운전면허번호</span></div>
+      <div><b>잠금을 여는 것</b><span>비밀번호, 인증번호</span></div>
+      <div><b>돈이 나가는 것</b><span>카드번호, 계좌 비밀번호</span></div>
+      <div><b>남의 정보</b><span>고객 이름·전화번호·주소, 회사 비공개 자료</span></div>
+      <div><b>아이 정보</b><span>얼굴, 이름표, 학교, 집 위치</span></div>
+    </div>
+    <p class="warn"><b>이미 넣었다면</b> 비밀번호를 적었으면 그 비밀번호를 바로 바꿔요.</p>
+    <p class="note"><b>대화 목록에 남기기 싫은 대화</b>는 임시 채팅으로 해요. 챗GPT·제미나이는 새 채팅 화면 오른쪽 위 「임시 채팅」 아이콘, 클로드는 오른쪽 위 유령 모양 「시크릿 모드」 아이콘. 챗GPT와 클로드는 이런 대화도 최대 30일 보관할 수 있다고 안내해요.</p>
+  </div>
+
+  <div class="item" id="p4-5">
+    <div class="item-h"><i>4-5</i><h3>내 대화가 AI 학습에 쓰이지 않게 끄기</h3></div>
+    <table class="tbl">
+      <thead><tr><th>AI</th><th>누를 곳</th></tr></thead>
+      <tbody>
+        <tr><td>챗GPT</td><td>왼쪽 아래 내 이름 → 「설정」 → 「데이터 관리」 → 「모델 개선을 위한 데이터 학습 허용」 끄기</td></tr>
+        <tr><td>클로드</td><td>왼쪽 아래 내 이름 → 「설정」 → 「개인정보보호」 → 「AI 모델 개선 돕기」 끄기</td></tr>
+        <tr><td>제미나이</td><td>왼쪽 아래 「설정」 → 「활동」 → 「Gemini 앱 활동」 화면에서 「사용 중지」</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="item" id="p4-6">
+    <div class="item-h"><i>4-6</i><h3>다른 AI로 검산하기</h3></div>
+    <p>중요한 답은 만든 AI가 아닌 다른 회사 AI에 붙여 넣고 검사만 시켜요.</p>
+    <div class="pr">
+      <span class="pr-label">검사만 시키기</span>
+<pre>아래 글은 다른 AI가 써 준 <u>[보험 약관 요약]</u>이야. 문장은 고치지 말고 검사만 해 줘.
+1. 사실과 다를 수 있는 곳: 원래 문장 / 의심되는 점
+2. 숫자·날짜·금액이 나온 문장 목록
+3. 빠진 것 같은 내용
+확인할 수 없는 건 「확인 못 함」으로 써 줘.
+
+<u>[글 붙여 넣기]</u></pre>
+      <div class="pr-foot"><button class="copy">복사</button></div>
+    </div>
+    <p class="note">두 AI가 같은 틀린 답을 낼 때도 있어요. 사실을 정할 때는 공식 안내나 원문을 봐요.</p>
+  </div>
+</section>
+
+<!-- 5부 클로드 -->
+<section class="sec" id="p5">
+  <div class="sec-top"><span class="eyebrow">5부 · 클로드로 한 단계 더</span><button class="linkbtn" data-link="p5">링크 복사</button></div>
+  <h2 class="h2">클로드 첫걸음 지도,<br><span class="hl">여섯 칸 요약</span></h2>
+  <p class="lead">메뉴 이름은 컴퓨터 웹 한국어 화면 기준이에요(2026.11.23 확인).</p>
+  <div class="map">
+    <div><b><span>1</span>가입</b><p>컴퓨터는 <b>claude.ai</b>, 휴대폰은 앱 <b>「Claude by Anthropic」</b>. 만 18세 이상, 구글 계정이나 이메일로 가입해요. 무료 계정은 5시간마다 정해진 만큼 쓸 수 있어요.</p></div>
+    <div><b><span>2</span>첫 대화</b><p><a href="#p1-3">1-3 공식</a> 네 칸을 채워 보내요. 마음에 안 들면 <a href="#p4-2">4-2</a>처럼 이어서 고쳐요.</p></div>
+    <div><b><span>3</span>파일·사진 올리기</b><p>입력창 왼쪽 아래 <b>「+」</b> → <b>「파일 업로드 또는 추가」</b>. 파일을 창에 끌어다 놓아도 돼요. PDF, 워드, 엑셀, CSV, 글 파일, 사진을 올릴 수 있어요.</p></div>
+    <div><b><span>4</span>프로젝트로 자주 하는 일 묶기</b><p>왼쪽 메뉴 <b>「프로젝트」</b> → <b>「새 프로젝트」</b> → 이름 쓰고 <b>「프로젝트 생성」</b>. <b>「지침」</b> 옆 <b>「편집」</b>에 아래 문장을 넣고 <b>「지침 저장」</b>, <b>「컨텍스트」</b> 옆 <b>「추가」</b>로 지난 보고서를 올려요. 무료는 5개까지.</p></div>
+    <div><b><span>5</span>아티팩트로 문서 만들기</b><p>먼저 <b>설정</b> → <b>「기능」</b> → <b>「파일 생성 및 편집」</b>을 켜요. 만든 문서는 왼쪽 메뉴 <b>「아티팩트」</b>에 모이고, 워드·PDF로 내려받을 수 있어요. 엑셀 파일을 읽을 때도 이 설정이 켜져 있어야 해요.</p></div>
+    <div><b><span>6</span>틀릴 때 확인</b><p>웹 검색으로 답하면 출처 링크가 붙어요. 눌러서 원래 글을 봐요. 「메일 보냈어요」「파일 만들었어요」라고 해도 직접 확인해요. 이상한 답은 답 아래 엄지 아래 버튼으로 알려요.</p></div>
+  </div>
+  <div class="pr" style="margin-top:14px">
+    <span class="pr-label">4칸 「지침」에 붙여 넣기</span>
+<pre>이 프로젝트는 <u>[우리 팀 주간 보고]</u> 전용이야.
+내가 한 주 메모를 붙이면 「한 일 / 다음 주 할 일 / 도움이 필요한 것」으로 정리해 줘.
+컨텍스트에 올린 지난 보고서의 말투와 길이를 따라 써 줘.
+메모에 없는 숫자는 만들지 말고 나한테 물어봐 줘.</pre>
+    <div class="pr-foot"><button class="copy">복사</button></div>
+  </div>
+  <div class="panel">
+    <small>지도 한 장 전체</small>
+    <h3>클로드 첫걸음 지도 한 장</h3>
+    <ul>
+      <li>여섯 칸마다 그대로 복사해 쓰는 요청문</li>
+      <li>무료와 유료(프로) 차이 표</li>
+      <li>한 장짜리 그림과 PDF</li>
+    </ul>
+    <a class="btn kakao" href="https://open.kakao.com/o/glxOtmDi" target="_blank" rel="noopener">지도 받기는 오카방 공지에서</a>
+  </div>
+</section>
+
+<!-- 6부 노래·플리 -->
+<section class="sec" id="p6">
+  <div class="sec-top"><span class="eyebrow">6부 · AI로 노래·플리 채널</span><button class="linkbtn" data-link="p6">링크 복사</button></div>
+  <h2 class="h2">수노로 만든 노래로<br><span class="hl">플레이리스트 채널</span></h2>
+  <p class="lead">수노(Suno)는 가사와 분위기를 적으면 노래를 만들어 주는 AI예요. 플리 채널 시작 지도 v3의 5장 「수노 잘 쓰는 법」에서 세 가지만 옮겼어요.</p>
+
+  <div class="item" id="p6-1">
+    <div class="item-h"><i>6-1</i><h3>제목 한 줄을 먼저 정해요</h3></div>
+    <ol class="steps">
+      <li><b>후렴 첫 줄 = 제목.</b> 7자 안쪽 후보를 세 개 받아 하나 고르고, 나머지 가사는 그 한 줄에서 거꾸로 써요.</li>
+      <li><b>한 부분은 6줄 이하.</b> 줄이 많으면 수노가 뒷부분을 건너뛰어요. 되풀이하는 후렴은 글자 하나까지 똑같이 둬요.</li>
+    </ol>
+    <div class="pr">
+      <span class="pr-label">챗GPT·클로드에 보낼 글</span>
+<pre><u>[퇴근길 차 안, 아버지가 자주 듣던 라디오]</u>라는 장면으로 발라드 가사를 쓰려고 해.
+먼저 후렴 첫 줄 후보를 7자 안쪽으로 3개만 보여 줘.
+내가 하나 고르면 그 줄을 제목으로 삼고 나머지 가사를 써 줘.
+한 부분은 6줄 이하로, 되풀이하는 후렴은 글자 그대로.</pre>
+      <div class="pr-foot"><button class="copy">복사</button></div>
+    </div>
+  </div>
+
+  <div class="item" id="p6-2">
+    <div class="item-h"><i>6-2</i><h3>Styles 칸은 여섯 가지를 이 순서로</h3></div>
+    <table class="tbl">
+      <thead><tr><th>순서와 넣을 것</th><th>예</th></tr></thead>
+      <tbody>
+        <tr><td>1 장르 하나 + 분위기 2~3개</td><td>Korean piano ballad, bittersweet and warm</td></tr>
+        <tr><td>2 빠르기·조성</td><td>78 BPM, in a major key</td></tr>
+        <tr><td>3 전주와 악기</td><td>4-bar piano intro, then the vocal enters</td></tr>
+        <tr><td>4 보컬 한 명</td><td>one female lead vocal, natural Korean prosody</td></tr>
+        <tr><td>5 커지는 순서</td><td>restrained verses → soaring final chorus</td></tr>
+        <tr><td>6 소리 공간·끝맺음</td><td>centered dry vocal, quiet piano outro</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><b>전주 마디 수는 꼭.</b> 빠지면 첫 마디부터 노래가 나와요. <b>「~하지 마」는 Exclude 칸에.</b> Styles에는 원하는 것만 써요.</p>
+    <div class="pr">
+      <span class="pr-label">Styles를 AI에게 받기</span>
+<pre>수노 Styles 칸에 넣을 영어 한 문단을 써 줘. 아래 여섯 가지를 이 순서로 넣어 줘.
+1. 장르 하나와 분위기 2~3개: <u>[한국 피아노 발라드, 쓸쓸하지만 따뜻하게]</u>
+2. 빠르기·조성: <u>[78 BPM, 장조]</u>
+3. 전주와 악기: <u>[피아노 전주 4마디 뒤에 노래 시작]</u>
+4. 보컬 한 명: <u>[여성 한 명]</u>
+5. 커지는 순서: <u>[절은 담담하게, 마지막 후렴에서 크게]</u>
+6. 소리 공간·끝맺음: <u>[가운데 또렷한 목소리, 조용한 피아노로 끝]</u>
+「~하지 마」에 해당하는 말은 Styles에 넣지 말고, Exclude 칸에 넣을 말로 따로 적어 줘.</pre>
+      <div class="pr-foot"><button class="copy">복사</button></div>
+    </div>
+  </div>
+
+  <div class="item" id="p6-3">
+    <div class="item-h"><i>6-3</i><h3>이 순서로 듣고, 한 군데만 고쳐요</h3></div>
+    <div class="formula">
+      <div><small>1</small><b>가사가 다 들리나</b></div>
+      <div><small>2</small><b>시작·끝이 온전한가</b></div>
+      <div><small>3</small><b>채널 소리와 맞나</b></div>
+      <div><small>4</small><b>내 취향</b></div>
+    </div>
+    <ol class="steps">
+      <li><b>한 번에 하나만 고쳐요.</b> 여러 군데를 한꺼번에 바꾸면 무엇이 통했는지 몰라요.</li>
+      <li><b>두 번 고쳐도 안 되면 그 곡은 놓아요.</b> 필요한 곡보다 한두 곡 더 계획해요.</li>
+    </ol>
+  </div>
+
+  <div class="item" id="p6-4">
+    <div class="item-h"><i>6-4</i><h3>음원으로 발매할 생각이면, 먼저 볼 것</h3></div>
+    <p>디스트로키드 음원 등록 가이드 v2의 01장 「수노로 만든 곡이면 이것부터」 내용이에요.</p>
+    <ol class="steps">
+      <li><b>수노 무료 플랜 곡은 발매할 수 없어요.</b> 2026년 9월 3일부터 무료 플랜은 내려받기가 0곡이에요.</li>
+      <li><b>유료 기간에 만들고, 그 기간에 받은 곡만.</b> 수노 약관(2026-08-10 개정, 09-03 시행)은 상업 이용을 유료 플랜 다운로드 횟수 안에서, 수노가 준 다운로드 메뉴로 받은 곡에만 허락해요.</li>
+      <li><b>멜론·지니·벅스에는 안 들어가요.</b> 2026년 8월 21일 그밤PD 업로드 화면의 한국 매장은 FLO 하나였어요. 매장 목록은 업로드 화면에서 직접 확인해요.</li>
+      <li><b>업로드 화면의 AI 질문은 「네」로.</b> 「해당 곡에 AI가 생성한 음악, 보컬 또는 가사가 포함되어 있나요?」의 기본값이 「아니요」예요.</li>
+      <li><b>남의 목소리·가사·멜로디가 들어간 곡은 발매하지 않아요.</b></li>
+    </ol>
+  </div>
+
+  <div class="panel">
+    <small>전체 받기</small>
+    <h3>플리 채널 시작 지도 v3 · 디스트로키드 가이드 v2</h3>
+    <ul>
+      <li>수노로 첫 곡 → 캡컷으로 첫 영상 → 7일 스타트 플랜, PDF 32쪽</li>
+      <li>디스트로키드 실제 업로드 화면 순서 10단계</li>
+      <li>오카방에서 이어서 다루는 것: 여러 곡 잇기 · 스타일 고치기 · 발매 질문</li>
+    </ul>
+    <a class="btn kakao" href="https://open.kakao.com/o/glxOtmDi" target="_blank" rel="noopener">두 자료 받기는 오카방 공지에서</a>
+  </div>
+</section>
+
+<!-- 7부 영상 연출 -->
+<section class="sec" id="p7">
+  <div class="sec-top"><span class="eyebrow">7부 · 영상 연출</span><button class="linkbtn" data-link="p7">링크 복사</button></div>
+  <h2 class="h2">AI 영상의 카메라 말,<br><span class="hl">눌러 보며</span> 익혀요</h2>
+  <p class="lead">그밤PD 카메라 연출 사전이에요. 기법 이름을 누르면 블록 인형이 그 움직임을 직접 보여 주고, 영상 AI에 붙일 영어 문장이 같이 나와요.</p>
+
+  <div class="item" id="p7-1">
+    <div class="item-h"><i>7-1</i><h3>맛보기: 사전에 있는 기법 셋</h3></div>
+    <table class="tbl">
+      <thead><tr><th>기법</th><th>뜻과 영상 AI 문장</th></tr></thead>
+      <tbody>
+        <tr><td>달리 인<small>dolly in</small></td><td>카메라가 인물 쪽으로 다가가요. 배경이 인물 뒤에서 움직여요.<span lang="en">slow push in toward her face</span><br><button class="rc">복사</button></td></tr>
+        <tr><td>줌 인<small>zoom in</small></td><td>카메라는 그대로, 렌즈 배율만 바꿔요. 화면이 납작하게 커져요.<span lang="en">fast zoom in on her shocked face</span><br><button class="rc">복사</button></td></tr>
+        <tr><td>로우 앵글<small>low angle</small></td><td>아래에서 올려다봐요. 인물이 크고 위압적으로 보여요.<span lang="en">low-angle shot looking up at her, imposing</span><br><button class="rc">복사</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <small>사전 안에 든 것</small>
+    <h3>카메라 연출 사전, 눌러 보는 촬영 기법 46개</h3>
+    <ul>
+      <li>기법 사전 46개: 샷 크기 · 앵글 · 카메라 무빙 · 편집</li>
+      <li>장면 공식 6개: 컷을 어떤 순서로 붙이나</li>
+      <li>감독 노트 8개와 컷 길이, 공부 순서</li>
+    </ul>
+    <a class="btn kakao" href="https://cafe.naver.com/graynsng0/368" target="_blank" rel="noopener">네이버 카페 글에서 사전 열기</a>
+    <a class="sub-link" href="https://open.kakao.com/o/glxOtmDi" target="_blank" rel="noopener">카페 글이 안 열리면 오카방 공지에서 ›</a>
+  </div>
+</section>
+
+<!-- 99 자주 막히는 곳 -->
+<section class="sec" id="p99">
+  <div class="sec-top"><span class="eyebrow">99 · 자주 막히는 곳</span><button class="linkbtn" data-link="p99">링크 복사</button></div>
+  <h2 class="h2">화면에 보이는<br><span class="hl">증상</span>으로 찾으세요</h2>
+  <ul class="stuck">
+    <li><b>무엇부터 써야 할지 모르겠어요</b><p><a href="#p1-2">1-2 첫 질문</a>을 복사해 보내요. AI가 질문을 하나씩 해 줘요.</p></li>
+    <li><b>답이 너무 길고 어려워요</b><p>같은 대화에 이어서 「중학생도 알아듣게 5줄로 다시 써 줘」라고 보내요.</p></li>
+    <li><b>그럴듯한데 틀린 말을 해요</b><p>「방금 네 답에서 확실한 것과 확실하지 않은 것을 나눠서 표로 보여 줘」라고 보내요. 숫자·날짜·돈은 원래 자료에서 직접 확인해요. 자꾸 그러면 <a href="#p4-1">4-1</a>.</p></li>
+    <li><b>내 말을 자꾸 무시해요</b><p>꼭 지킬 조건 세 개만 맨 위에 적어요. 「① 다섯 줄 이내 ② 존댓말 ③ 숫자는 바꾸지 않기」처럼요. 나머지는 다음 요청으로 미뤄요.</p></li>
+    <li><b>대화가 길어지니 앞에서 한 말을 잊어요</b><p><a href="#p4-3">4-3</a>의 메모를 받아 새 대화에 붙여 넣고 이어 가요.</p></li>
+    <li><b>답이 쓰다가 갑자기 멈췄어요</b><p>「마지막 완성 문장 다음부터 이어서 써 줘. 앞부분은 반복하지 마」라고 보내요. 그래도 끊기면 요청을 둘로 나눠요.</p></li>
+    <li><b>한도에 걸렸다는 말이 뜨고 답을 안 해요</b><p>잠시 뒤 다시 보내요. 기다리기 어려우면 다른 AI에 같은 질문을 붙여 넣어요.</p></li>
+    <li><b>한글(HWP) 파일을 올렸는데 못 읽어요</b><p>한글 프로그램의 파일 메뉴에서 다른 이름으로 저장할 때 파일 형식을 PDF나 워드 문서(DOCX)로 바꿔 저장하고, 그 파일을 올려요.</p></li>
+    <li><b>파일을 못 읽었다거나 너무 크다고 나와요</b><p>필요한 쪽만 따로 저장해 올려요. 여러 개로 나눠 올릴 때는 「1/3, 2/3, 3/3」처럼 순서를 적어요.</p></li>
+    <li><b>AI가 준 링크가 안 열려요</b><p>출처의 제목과 주소도 지어낸 것일 수 있어요. 그 내용은 쓰지 말고 「웹에서 다시 찾아서 열리는 링크만 줘」라고 보내요.</p></li>
+    <li id="p99-copy"><b>복사 버튼을 눌러도 붙여넣기가 안 돼요</b><p>카카오톡 안에서 이 페이지를 열면 복사가 막힐 때가 있어요. 점선 상자 안 글을 길게 눌러 직접 복사하거나, 이 주소를 크롬이나 사파리에서 열어요.</p></li>
+  </ul>
+  <a class="btn kakao" href="https://open.kakao.com/o/glxOtmDi" target="_blank" rel="noopener">여기 없는 문제는 오카방에 화면 찍어서 질문</a>
+</section>
+
+<!-- 내려받기 -->
+<section class="sec" id="dl">
+  <div class="sec-top"><span class="eyebrow">내려받기</span><button class="linkbtn" data-link="dl">링크 복사</button></div>
+  <h2 class="h2">휴대폰에 저장해 두고<br><span class="hl">꺼내 쓰세요</span></h2>
+  <div class="dl">
+    <a href="assets/prompts.txt" download="그밤PD_AI왕초보키트_프롬프트모음.txt"><small>TXT</small><b>프롬프트 전체 모음</b><span>이 키트의 프롬프트 <span id="pcount" style="display:inline;margin:0;color:inherit">25</span>개와 짧은 문장 16개를 한 파일로. 메모장이나 카톡 「나와의 채팅」에 붙여 두고 써요.</span><em>내려받기 ↓</em></a>
+    <a href="assets/summary.png" download="그밤PD_AI왕초보키트_한장요약.png"><small>이미지</small><b>한 장 요약</b><span>잘 묻는 공식, 고쳐 달라는 말, 넣으면 안 되는 정보, 학습 끄기. 사진첩에 저장해 둬요.</span><em>내려받기 ↓</em></a>
+  </div>
+</section>
+
+<!-- 더 받기 -->
+<section class="sec" id="more">
+  <div class="sec-top"><span class="eyebrow">더 받기 · 자료 6개</span><button class="linkbtn" data-link="more">링크 복사</button></div>
+  <h2 class="h2">미리보기를 보고<br><span class="hl">오카방 공지</span>에서 받으세요</h2>
+  <div class="cards">
+
+    <article class="card" id="more-qa100">
+      <div class="card-head">
+        <div class="card-meta"><span class="num">자료 1</span><span class="date">2026.11.23 공개</span></div>
+        <h3>AI 왕초보 Q&amp;A 100선<br>2026 겨울판</h3>
+        <p class="who"><b>누구에게</b>AI를 처음 쓰는데, 물어보기 민망한 질문이 있는 분</p>
+      </div>
+      <ul class="inside">
+        <li>가입·질문·파일·보안·저작권·수익까지 10개 주제, 질문 100개</li>
+        <li>이번 판에 넣은 질문: 카카오톡 안에서 AI 쓰기, 가족 목소리를 흉내 낸 전화</li>
+        <li>「이건 대화창에 넣지 마세요」 목록, 폰으로 보는 PDF 38쪽</li>
+      </ul>
+      <a class="pv" href="assets/pv_qa100.jpg" target="_blank" rel="noopener"><img src="assets/pv_qa100.jpg" alt="Q&amp;A 100선 07장 「이건 대화창에 넣지 마세요」 쪽 미리보기" loading="lazy"></a>
+      <a class="btn" href="https://open.kakao.com/o/glxOtmDi" target="_blank" rel="noopener">오카방 공지에서 받기</a>
+    </article>
+
+    <article class="card" id="more-work30">
+      <div class="card-head">
+        <div class="card-meta"><span class="num">자료 2</span><span class="date">2026.11.23 공개</span></div>
+        <h3>퇴근 후, AI에게<br>일 시키는 법 30</h3>
+        <p class="who"><b>누구에게</b>채팅으로 묻는 건 해 봤고, 회사 일을 맡겨 보고 싶은 직장인</p>
+      </div>
+      <ul class="inside">
+        <li>복사해서 쓰는 지시문 30개를 6장으로 나눔</li>
+        <li>회의 메모에서 누가·무엇을·언제까지 뽑기, 엑셀 수식을 말로 주문하기, 메일·보고를 내 말투로 초안 쓰기</li>
+        <li>PDF 35쪽, 2026.11.22 v2.0</li>
+      </ul>
+      <a class="pv" href="assets/pv_30.jpg" target="_blank" rel="noopener"><img src="assets/pv_30.jpg" alt="퇴근 후 AI 30 레시피 쪽 미리보기" loading="lazy"></a>
+      <a class="btn" href="https://open.kakao.com/o/glxOtmDi" target="_blank" rel="noopener">오카방 공지에서 받기</a>
+    </article>
+
+    <article class="card" id="more-claude">
+      <div class="card-head">
+        <div class="card-meta"><span class="num">자료 3</span><span class="date">2026.11.23 공개</span></div>
+        <h3>클로드 첫걸음 지도 한 장</h3>
+        <p class="who"><b>누구에게</b>클로드를 처음 써 보는 40·50대 직장인</p>
+      </div>
+      <ul class="inside">
+        <li>가입부터 회사 일 하나 맡기기까지 6칸</li>
+        <li>칸마다 그대로 복사해 쓰는 요청문</li>
+        <li>메뉴 이름은 PC 웹 한국어 화면 기준, 2026.11.23 확인</li>
+      </ul>
+      <a class="pv" href="assets/pv_claude.jpg" target="_blank" rel="noopener"><img src="assets/pv_claude.jpg" alt="클로드 첫걸음 지도 한 장 전체 미리보기" loading="lazy"></a>
+      <a class="btn" href="https://open.kakao.com/o/glxOtmDi" target="_blank" rel="noopener">오카방 공지에서 받기</a>
+    </article>
+
+    <article class="card" id="more-pli">
+      <div class="card-head">
+        <div class="card-meta"><span class="num">자료 4</span><span class="date">2026.11.23 공개</span></div>
+        <h3>플리 채널 시작 지도 v3<br>수노 잘 쓰는 법 포함</h3>
+        <p class="who"><b>누구에게</b>AI로 노래를 만들어 유튜브 플레이리스트 채널을 해 보고 싶은 분</p>
+      </div>
+      <ul class="inside">
+        <li>수노로 첫 곡 → 그 곡으로 캡컷 첫 영상 → 7일 스타트 플랜</li>
+        <li>5장 「수노 잘 쓰는 법」: 가사 규칙, Styles 칸 채우는 순서, 증상별 고칠 곳</li>
+        <li>여러 곡을 한 채널 소리로 맞추는 법, PDF 32쪽</li>
+      </ul>
+      <a class="pv" href="assets/pv_pli.jpg" target="_blank" rel="noopener"><img src="assets/pv_pli.jpg" alt="플리 채널 시작 지도 v3 표지 미리보기" loading="lazy"></a>
+      <a class="btn" href="https://open.kakao.com/o/glxOtmDi" target="_blank" rel="noopener">오카방 공지에서 받기</a>
+    </article>
+
+    <article class="card" id="more-distro">
+      <div class="card-head">
+        <div class="card-meta"><span class="num">자료 5</span><span class="date">2026.11.23 공개</span></div>
+        <h3>디스트로키드<br>음원 등록 가이드 v2</h3>
+        <p class="who"><b>누구에게</b>수노로 만든 곡을 스포티파이 같은 음원 서비스에 발매하고 싶은 분</p>
+      </div>
+      <ul class="inside">
+        <li>수노로 만든 곡이면 가입 전에 먼저 볼 네 가지</li>
+        <li>실제 업로드 화면 순서 10단계, 2026.8.21 화면 기준</li>
+        <li>자주 하는 실수, 발매 후 할 일, 최종 체크리스트</li>
+      </ul>
+      <a class="pv" href="assets/pv_distro.jpg" target="_blank" rel="noopener"><img src="assets/pv_distro.jpg" alt="디스트로키드 음원 등록 가이드 v2 첫 화면 미리보기" loading="lazy"></a>
+      <a class="btn" href="https://open.kakao.com/o/glxOtmDi" target="_blank" rel="noopener">오카방 공지에서 받기</a>
+    </article>
+
+    <article class="card" id="more-camera">
+      <div class="card-head">
+        <div class="card-meta"><span class="num">자료 6</span><span class="date">2026.11.22 공개</span></div>
+        <h3>카메라 연출 사전<br>눌러 보는 촬영 기법 46개</h3>
+        <p class="who"><b>누구에게</b>AI로 영상을 만들 때 카메라 말이 헷갈리는 분</p>
+      </div>
+      <ul class="inside">
+        <li>기법 사전 46개: 샷 크기·앵글·카메라 무빙·편집</li>
+        <li>장면 공식 6개: 컷을 어떤 순서로 붙이나</li>
+        <li>감독 노트 8개와 컷 길이, 공부 순서</li>
+      </ul>
+      <div class="pv-text">
+        <small>사전 안에서는</small>
+        <p>기법 이름을 누르면 블록 인형이 그 움직임을 직접 보여 줘요.</p>
+        <div class="chips"><span>풀 샷</span><span>로우 앵글</span><span>오버 더 숄더</span><span>달리 인</span><span>줌 인</span><span>틸트</span></div>
+      </div>
+      <a class="btn" href="https://open.kakao.com/o/glxOtmDi" target="_blank" rel="noopener">오카방 공지에서 받기</a>
+    </article>
+
+  </div>
+</section>
+
+<!-- 오카방 -->
+<section class="sec" id="okabang">
+  <div class="sec-top"><span class="eyebrow">새 자료 알림 · 막히면 질문</span><button class="linkbtn" data-link="okabang">링크 복사</button></div>
+  <h2 class="h2">오픈카톡<br><span class="hl">AI 왕초보 시작하기</span></h2>
+  <div class="oka">
+    <p>이 키트에 새 내용이 들어오면<br>오카방 공지로 먼저 알려 드려요.<br>막히면 화면 찍어서 물어보세요.</p>
+    <a class="btn kakao" href="https://open.kakao.com/o/glxOtmDi" target="_blank" rel="noopener">새 자료 알림 · 막히면 질문<small>오카방 들어가기</small></a>
+  </div>
+</section>
+
+<!-- 변경 기록 -->
+<section class="sec" id="log">
+  <div class="sec-top"><span class="eyebrow">변경 기록</span><button class="linkbtn" data-link="log">링크 복사</button></div>
+  <h2 class="h2">이 키트는<br><span class="hl">계속 늘어납니다</span></h2>
+  <table class="log">
+    <thead><tr><th>날짜</th><th>추가된 것</th></tr></thead>
+    <tbody>
+      <tr class="new"><td>2026.11.27</td><td>「AI 왕초보 키트」로 새로 엮음. 1부 처음 시작하기 6항목, 3부 업무 프롬프트 8개, 4부 꿀팁 6개, 5부 클로드, 6부 수노 노래·플리 채널, 7부 카메라 연출, 자주 막히는 곳 11개, 프롬프트 TXT와 한 장 요약</td></tr>
+      <tr><td>2026.11.24</td><td>생활 프롬프트 7개, 자주 막히는 곳 6개</td></tr>
+      <tr><td>2026.11.23</td><td>Q&amp;A 100선 겨울판, 퇴근 후 AI 30, 클로드 첫걸음 지도, 플리 채널 시작 지도 v3, 디스트로키드 가이드 v2</td></tr>
+      <tr><td>2026.11.22</td><td>카메라 연출 사전</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>AI 서비스의 메뉴 이름과 기능은 바뀔 수 있어요.<br>© 2026 그밤PD · 무료 자료</footer>
+</div>
+
+<div class="sticky"><a href="https://open.kakao.com/o/glxOtmDi" target="_blank" rel="noopener">새 자료 알림 · 막히면 질문은 오카방에서</a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'),tm;
+  function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){toast.classList.remove('on')},2200)}
+  function fallback(t,okMsg){
+    var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');
+    a.style.position='fixed';a.style.top='-1000px';a.style.opacity='0';document.body.appendChild(a);
+    a.focus();a.select();try{a.setSelectionRange(0,t.length)}catch(e){}
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(a);
+    say(ok?okMsg:'복사가 막혔어요. 글을 길게 눌러 복사해 주세요.');
+  }
+  function copy(t,okMsg){
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(t).then(function(){say(okMsg)},function(){fallback(t,okMsg)});
+    }else{fallback(t,okMsg)}
+  }
+  var MSG='복사했어요. AI 대화창에 붙여 넣으세요.';
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click',function(){copy(b.closest('.pr').querySelector('pre').innerText.trim(),MSG)});
+  });
+  document.querySelectorAll('.rc').forEach(function(b){
+    b.addEventListener('click',function(){
+      var s=b.parentNode.querySelector('span[lang=en]')||b.parentNode.querySelector('span');
+      copy(s.innerText.trim(),MSG);
+    });
+  });
+  document.querySelectorAll('.linkbtn').forEach(function(b){
+    b.addEventListener('click',function(){
+      copy(location.href.split('#')[0]+'#'+b.getAttribute('data-link'),'이 부분 링크를 복사했어요.');
+    });
+  });
+  /* 목차 바: 지금 보는 장 표시 */
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function mark(){
+    var y=window.scrollY+90,cur=-1;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+    if(cur<0){links[0].parentNode.scrollLeft=0}
+    if(cur>=0){var a=links[cur],bar=a.parentNode;if(a.offsetLeft<bar.scrollLeft||a.offsetLeft+a.offsetWidth>bar.scrollLeft+bar.clientWidth){bar.scrollLeft=a.offsetLeft-16}}
+  }
+  window.addEventListener('scroll',function(){window.requestAnimationFrame(mark)},{passive:true});
+  mark();
+})();
+</script>
+</body>
+</html>
